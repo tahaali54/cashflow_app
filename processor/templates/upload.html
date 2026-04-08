@@ -1,0 +1,9 @@
+<h2>Upload CSV</h2>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form }}
+  <button type="submit">Upload</button>
+</form>
+
+<a href="/history/">View History</a>
