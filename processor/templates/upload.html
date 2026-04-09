@@ -1,9 +1,56 @@
-<h2>Upload CSV</h2>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cashflow Processor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            text-align: center;
+            padding-top: 80px;
+        }
 
-<form method="post" enctype="multipart/form-data">
-  {% csrf_token %}
-  {{ form }}
-  <button type="submit">Upload</button>
-</form>
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
 
-<a href="/history/">View History</a>
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Upload & Process CSV</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form }}
+            <br><br>
+            <button type="submit">Process</button>
+        </form>
+
+        <a href="/history/">View History</a>
+    </div>
+</body>
+</html>

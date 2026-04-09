@@ -1,8 +1,11 @@
 from django.shortcuts import render, redirect
+
+from config import settings
 from .forms import UploadForm
 from .models import Execution
 from .services import process_file
 import traceback
+import os
 
 def upload_view(request):
     if request.method == 'POST':
@@ -26,7 +29,8 @@ def process_view(request, pk):
     try:
         output_path, in_rows, out_rows = process_file(file_path)
 
-        execution.output_file.name = output_path.replace('media/', '')
+        relative_path = os.path.relpath(output_path, settings.MEDIA_ROOT)
+        execution.output_file.name = relative_path
         execution.input_rows = in_rows
         execution.output_rows = out_rows
         execution.status = 'SUCCESS'
